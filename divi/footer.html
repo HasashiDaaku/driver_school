@@ -1,0 +1,173 @@
+<!-- ── APEX footer.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-footer {
+  background-color: rgb(8, 11, 22);
+  padding: 60px 24px 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#apex-footer .grid {
+  display: grid;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 48px;
+}
+
+@media (min-width: 768px) {
+  #apex-footer .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  #apex-footer .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .col-span-2 { grid-column: span 2; }
+}
+
+#apex-footer .brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#apex-footer .title {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-family: 'Outfit', sans-serif;
+}
+
+#apex-footer .links-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#apex-footer .links-list a {
+  color: #94a3b8;
+  font-size: 14px;
+  text-decoration: none !important;
+  transition: color 0.2s;
+}
+
+#apex-footer .links-list a:hover {
+  color: #F5A623;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (min-width: 576px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  display: flex; align-items: center; justify-content: center;
+  color: #94a3b8; text-decoration: none !important;
+  transition: all 0.2s;
+}
+
+.social-icon:hover {
+  background: rgba(245,166,35,0.15);
+  color: #F5A623;
+}
+</style>
+
+<footer id="apex-footer">
+  <div class="grid">
+    <!-- Brand column -->
+    <div class="brand-col col-span-2">
+      <a href="/" class="logo-wrap">
+        <div class="logo-circle"></div>
+        <div>
+          <div class="logo-text font-display">APEX DRIVE</div>
+          <div class="logo-sub">Academy</div>
+        </div>
+      </a>
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.6; max-width: 300px;">
+        The modern driving school that puts students first. Smart scheduling, transparent progress, and certified instructors.
+      </p>
+      
+      <!-- Contact Info -->
+      <div style="display: flex; flex-direction: column; gap: 10px; color: #94a3b8; font-size: 13px;">
+        <div style="display: flex; align-items: center; gap: 8px;">📍 123 Academy Drive, Toronto, ON</div>
+        <div style="display: flex; align-items: center; gap: 8px;">📞 (416) 555-0182</div>
+        <div style="display: flex; align-items: center; gap: 8px;">✉️ hello@apexdriveacademy.com</div>
+      </div>
+    </div>
+
+    <!-- Links Column 1 -->
+    <div>
+      <h4 class="title">Company</h4>
+      <ul class="links-list">
+        <li><a href="#">About Us</a></li>
+        <li><a href="/instructors">Instructors</a></li>
+        <li><a href="/packages">Lesson Packages</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Links Column 2 -->
+    <div>
+      <h4 class="title">Students</h4>
+      <ul class="links-list">
+        <li><a href="/book">Book a Lesson</a></li>
+        <li><a href="/dashboard">My Dashboard</a></li>
+        <li><a href="#">Theory Resources</a></li>
+      </ul>
+    </div>
+
+    <!-- Links Column 3 -->
+    <div>
+      <h4 class="title">Legal</h4>
+      <ul class="links-list">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p style="color: #64748b; font-size: 13px;">
+      © 2026 Apex Drive Academy. All rights reserved.
+    </p>
+
+    <div class="social-icons">
+      <a href="#" class="social-icon">f</a>
+      <a href="#" class="social-icon">ig</a>
+      <a href="#" class="social-icon">tw</a>
+      <a href="#" class="social-icon">yt</a>
+    </div>
+  </div>
+</footer>

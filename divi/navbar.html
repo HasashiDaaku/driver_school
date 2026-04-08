@@ -1,0 +1,175 @@
+<!-- ── APEX navbar.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(8, 11, 22, 0.8);
+  backdrop-filter: blur(16px);
+}
+
+.scrolled #apex-nav {
+  background: rgba(8, 11, 22, 0.95);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+}
+
+.logo-circle {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: url('https://yourdomain.com/logo.png') center/cover; /* Replace with your absolute logo URL */
+  border: 1px solid rgba(245,166,35,0.3);
+}
+
+.logo-text {
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.logo-sub {
+  color: #F5A623;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── Burger Trigger ── */
+#apex-burger {
+  background: rgba(255,255,255,0.03);
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#apex-burger .line {
+  width: 18px; height: 2px;
+  background: #94a3b8;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ── Fullscreen Overlay ── */
+#apex-mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 22, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 32px 40px;
+  clip-path: circle(0% at calc(100% - 40px) 40px);
+  transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+#apex-mobile-menu.open {
+  clip-path: circle(150% at calc(100% - 40px) 40px);
+  pointer-events: auto;
+}
+
+#apex-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+}
+
+.menu-links {
+  display: flex; flex-direction: column;
+  gap: 24px; flex: 1; justify-content: center;
+}
+
+.menu-link {
+  font-size: 32px; font-weight: 900;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none !important;
+  display: flex; align-items: baseline; gap: 12px;
+  transition: color 0.2s;
+}
+
+.menu-link span {
+  font-size: 10px; color: #F5A623;
+}
+
+.menu-link:hover { color: #fff; }
+</style>
+
+<div id="apex-nav">
+  <a href="/" class="logo-wrap">
+    <div class="logo-circle"></div>
+    <div>
+      <div class="logo-text font-display">APEX DRIVE</div>
+      <div class="logo-sub">Academy</div>
+    </div>
+  </a>
+
+  <button id="apex-burger" aria-label="Menu">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </button>
+</div>
+
+<!-- ── Liquid Overlay ── -->
+<div id="apex-mobile-menu">
+  <div id="apex-close">✕</div>
+
+  <!-- Ambient background orb -->
+  <div class="ambient-orb" style="background: rgba(245,166,35,0.08); width: 300px; height: 300px; top: -50px; right: -50px;"></div>
+
+  <nav class="menu-links font-display">
+    <a href="/" class="menu-link"><span>01</span> Home</a>
+    <a href="/instructors" class="menu-link"><span>02</span> Instructors</a>
+    <a href="/book" class="menu-link text-gradient-amber"><span>03</span> Book Now</a>
+    <a href="/packages" class="menu-link"><span>04</span> Packages</a>
+  </nav>
+
+  <a href="/book" class="btn-primary-divi" style="width: 100%;">Book Calibration</a>
+</div>
+
+<script>
+  const burger = document.getElementById('apex-burger');
+  const close = document.getElementById('apex-close');
+  const menu = document.getElementById('apex-mobile-menu');
+
+  burger.addEventListener('click', () => menu.classList.add('open'));
+  close.addEventListener('click', () => menu.classList.remove('open'));
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      document.body.classList.add('scrolled');
+    } else {
+      document.body.classList.remove('scrolled');
+    }
+  });
+</script>

@@ -1,0 +1,96 @@
+<!-- ── APEX features.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-features {
+  position: relative;
+  background-color: rgb(13, 20, 38);
+  padding: 80px 24px;
+  overflow: hidden;
+}
+
+#apex-features .grid {
+  display: grid;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  #apex-features .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-card {
+  padding: 32px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(245, 166, 35, 0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.feat-icon {
+  width: 48px; height: 48px;
+  background: rgba(245, 166, 35, 0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #F5A623;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.feat-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  font-family: 'Outfit', sans-serif;
+}
+
+.feat-desc {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: 'Inter', sans-serif;
+}
+</style>
+
+<div id="apex-features">
+  <!-- Glowing background point -->
+  <div class="ambient-orb" style="background: rgba(6,182,212,0.04); width: 450px; height: 450px; top: 10%; left:calc(50% - 225px);"></div>
+
+  <div class="grid">
+    <!-- Card 1 -->
+    <div class="feature-card">
+      <div class="feat-icon">⚡</div>
+      <h3 class="feat-title">Smart Scheduling</h3>
+      <p class="feat-desc">AI-powered scheduling system that matches you with certified instructors available at your preferred pickup location and times.</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="feature-card">
+      <div class="feat-icon">🎯</div>
+      <h3 class="feat-title">Rubric Tracking</h3>
+      <p class="feat-desc">Transparent rubric metrics tracking your accuracy in parking, Highway margins, and lane shifts to monitor exact readiness before tests.</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="feature-card">
+      <div class="feat-icon">💳</div>
+      <h3 class="feat-title">Split Payments</h3>
+      <p class="feat-desc">Flexible financing splits available for bundle lessons without locking in large upfront lump sums prematurely.</p>
+    </div>
+  </div>
+</div>

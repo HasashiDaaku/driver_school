@@ -1,0 +1,124 @@
+<!-- ── APEX instructor-preview.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-instructor-preview {
+  position: relative;
+  background-color: rgb(8, 11, 22);
+  padding: 80px 24px;
+  overflow: hidden;
+}
+
+#apex-instructor-preview .grid {
+  display: grid;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  #apex-instructor-preview .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  #apex-instructor-preview .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .span-2 { grid-column: span 2; }
+}
+
+.inst-card {
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.inst-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.inst-title {
+  font-size: 32px; font-weight: 900; color: #fff;
+  line-height: 1.1; margin-bottom: 8px;
+  font-family: 'Outfit', sans-serif;
+}
+
+.inst-desc {
+  color: #94a3b8; font-size: 14px; line-height: 1.6;
+  max-width: 320px; margin-bottom: 24px;
+}
+
+.btn-secondary-divi {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.03); color: #fff !important;
+  font-size: 12px; font-weight: 600; padding: 8px 16px;
+  border-radius: 10px; border: 1px solid rgba(245,166,35,0.1);
+  text-decoration: none !important; transition: all 0.2s;
+}
+
+.btn-secondary-divi:hover {
+  border-color: rgba(245,166,35,0.3); background: rgba(245,166,35,0.04);
+}
+
+.profile-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #2A3B7C; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: #fff; font-size: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+</style>
+
+<div id="apex-instructor-preview">
+  <div class="ambient-orb" style="background: rgba(245,166,35,0.05); width: 400px; height: 400px; bottom: 0; right: 10%;"></div>
+  <div class="ambient-orb" style="background: rgba(6,182,212,0.05); width: 450px; height: 450px; top: 20%; left: 5%;"></div>
+
+  <div class="grid">
+    <!-- Header Tile -->
+    <div class="inst-card span-2" style="background: linear-gradient(135deg, rgba(245,166,35,0.04), transparent);">
+      <h2 class="inst-title font-display">Meet your <span class="text-gradient">instructors</span></h2>
+      <p class="inst-desc">Every instructor has a unique teaching style. Find the one that makes sense for you with adaptive video metrics.</p>
+      <div>
+        <a href="/instructors" class="btn-secondary-divi">View All Instructors →</a>
+      </div>
+    </div>
+
+    <!-- Instructor 1 -->
+    <div class="inst-card">
+      <div class="profile-circle">SP</div>
+      <h4 style="color: #fff; font-weight: 800; margin-bottom: 4px; font-family: 'Outfit';">Sofia P.</h4>
+      <div style="color: #F5A623; font-size: 12px; margin-bottom: 12px;">★ 4.9 · 142 reviews</div>
+      <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Patient and technical. Great for beginners nervous about highway merges.</p>
+    </div>
+
+    <!-- Instructor 2 -->
+    <div class="inst-card">
+      <div class="profile-circle">JT</div>
+      <h4 style="color: #fff; font-weight: 800; margin-bottom: 4px; font-family: 'Outfit';">Jamie T.</h4>
+      <div style="color: #F5A623; font-size: 12px; margin-bottom: 12px;">★ 5.0 · 98 reviews</div>
+      <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Encouraging and focused. Expert in manual overrides and parallel parking checks.</p>
+    </div>
+
+    <!-- Stat card -->
+    <div class="inst-card span-2">
+      <div class="absolute" style="bottom: -40px; right: -40px; width: 160px; height: 160px; background: rgba(245,166,35,0.06); border-radius: 50%; filter: blur(40px);"></div>
+      <div style="color: #F5A623; opacity: 0.6; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; margin-bottom: 8px;">Performance Index</div>
+      <div style="font-size: 48px; font-weight: 900; color: #fff; font-family: 'Outfit'; margin-bottom: 8px;">93% <span style="font-size: 14px; color: #10B981;">First-Time Pass</span></div>
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.6; max-width: 400px;">Our split-payment certified booking paths map students to instructors who fit their driving profile perfectly.</p>
+    </div>
+  </div>
+</div>

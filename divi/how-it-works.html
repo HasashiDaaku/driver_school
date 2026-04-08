@@ -1,0 +1,153 @@
+<!-- ── APEX how-it-works.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-how-it-works {
+  position: relative;
+  background-color: #141F42;
+  padding: 80px 24px;
+  overflow: hidden;
+}
+
+#apex-how-it-works .header {
+  margin-bottom: 60px;
+  max-width: 480px;
+}
+
+#apex-how-it-works .title {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -1px;
+}
+
+#apex-how-it-works .subtitle {
+  color: #F5A623;
+  opacity: 0.6;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.steps-grid {
+  display: grid;
+  gap: 40px;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.step-card {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+}
+
+.step-icon-wrap {
+  width: 64px; height: 64px;
+  border-radius: 16px;
+  background: rgba(20,31,66,0.8);
+  border: 1px solid rgba(245,166,35,0.2);
+  box-shadow: 0 0 24px rgba(245,166,35,0.06);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.step-number {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 20px; height: 20px;
+  background: #F5A623;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 900;
+  color: #0d1426;
+}
+
+.step-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-family: 'Outfit', sans-serif;
+}
+
+.step-desc {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.timeline-line {
+  display: none;
+  position: absolute;
+  top: 32px; left: 40px; right: 40px;
+  height: 2px;
+  background: rgba(245,166,35,0.08);
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .timeline-line { display: block; }
+}
+</style>
+
+<div id="apex-how-it-works">
+  <div class="ambient-orb" style="background: rgba(245,166,35,0.06); width: 500px; height: 300px; top: 0; right: 10%;"></div>
+  <div class="ambient-orb" style="background: rgba(6,182,212,0.05); width: 450px; height: 450px; bottom: -10%; left: -10%;"></div>
+
+  <div style="max-width: 1200px; margin: 0 auto; position: relative;">
+    <div class="header">
+      <div class="subtitle">The Process</div>
+      <h2 class="title">From sign-up to <span class="text-gradient">test day</span></h2>
+    </div>
+
+    <div class="timeline-line"></div>
+
+    <div class="steps-grid">
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-icon-wrap">
+          <div class="step-number">1</div>
+          <span style="font-size: 24px;">📦</span>
+        </div>
+        <h3 class="step-title">Choose Your Package</h3>
+        <p class="step-desc">Starter, Standard, or Elite. Pay a small deposit and split the rest with a parent — no awkward upfront costs.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-icon-wrap">
+          <div class="step-number">2</div>
+          <span style="font-size: 24px;">👤</span>
+        </div>
+        <h3 class="step-title">Match Your Instructor</h3>
+        <p class="step-desc">Browse video intros and teaching-style tags. Find someone who fits your learning style, not just their schedule.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-icon-wrap">
+          <div class="step-number">3</div>
+          <span style="font-size: 24px;">📅</span>
+        </div>
+        <h3 class="step-title">Book Smart</h3>
+        <p class="step-desc">Enter your address. Slots auto-adjust based on real travel time — so your instructor is never late, ever.</p>
+      </div>
+    </div>
+  </div>
+</div>

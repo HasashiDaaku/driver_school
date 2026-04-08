@@ -1,0 +1,215 @@
+<!-- ── APEX booking-wizard.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-booking-wizard {
+  position: relative;
+  background-color: rgb(8, 11, 22);
+  padding: 60px 24px;
+  overflow: hidden;
+}
+
+.book-grid {
+  display: grid; gap: 40px; max-width: 1200px; margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+  .book-grid { grid-template-columns: 8fr 4fr; }
+}
+
+/* ── Stepper ── */
+.stepper {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 40px; max-width: 600px;
+}
+
+.step-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; flex: 1;
+}
+
+.step-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #64748b;
+  transition: all 0.3s;
+}
+
+.step-item.active .step-circle {
+  border-color: #F5A623; background: rgba(245,166,35,0.1); color: #F5A623;
+  box-shadow: 0 0 14px rgba(245,166,35,0.25);
+}
+
+.step-item.done .step-circle {
+  border-color: #10B981; background: #10B981; color: #fff;
+}
+
+.step-line {
+  position: absolute; top: 18px; left: calc(50% + 20px); right: calc(-50% + 20px);
+  height: 2px; background: rgba(255,255,255,0.1); z-index: 0;
+}
+
+.step-item.done .step-line { background: #10B981; }
+
+/* ── Form Card ── */
+.form-card {
+  background: rgba(30, 36, 54, 0.85); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px; backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  position: relative; overflow: hidden;
+}
+
+.top-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #F5A623, transparent);
+}
+
+.step-content { padding: 40px; display: none; animation: fadeIn 0.3s ease; }
+.step-content.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+input[type="text"] {
+  width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 12px 16px; color: #fff; font-size: 14px; margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  outline: none; border-color: #F5A623; background: rgba(255,255,255,0.05);
+}
+
+.btn-form {
+  display: inline-block; padding: 12px 24px; border-radius: 12px;
+  font-weight: 700; font-size: 13px; text-decoration: none !important;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+
+.btn-next {
+  background: #F5A623; color: #0d1426 !important;
+  box-shadow: 0 4px 15px rgba(245,166,35,0.25);
+}
+
+.btn-back {
+  background: rgba(255,255,255,0.05); color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.1); margin-right: 12px;
+}
+</style>
+
+<div id="apex-booking-wizard">
+  <div class="ambient-orb" style="background: rgba(245,166,35,0.05); width: 600px; height: 400px; top: 100px; left: 20%;"></div>
+
+  <div class="book-grid">
+    <div>
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="step-item active" id="s-item-1">
+          <div class="step-circle">1</div>
+          <div style="font-size: 10px; color: #F5A623; font-weight: 700;">Address</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-item" id="s-item-2">
+          <div class="step-circle">2</div>
+          <div style="font-size: 10px; color: #64748b; font-weight: 700;">Instructor</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-item" id="s-item-3">
+          <div class="step-circle">3</div>
+          <div style="font-size: 10px; color: #64748b; font-weight: 700;">Time Slot</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-item" id="s-item-4">
+          <div class="step-circle">4</div>
+          <div style="font-size: 10px; color: #64748b; font-weight: 700;">Confirm</div>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="form-card">
+        <div class="top-accent"></div>
+
+        <!-- Step 1: Address -->
+        <div class="step-content active" id="step-1">
+          <h2 style="color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 8px;">Where are you driving from?</h2>
+          <p style="color: #94a3b8; font-size: 13px; margin-bottom: 24px;">This helps us match you with local certified instructors.</p>
+          <label style="color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; font-weight: 700;">Pickup Address</label>
+          <input type="text" placeholder="Enter your full street address or postal code..." id="address-input">
+          <button class="btn-form btn-next" onclick="goToStep(2)">Continue</button>
+        </div>
+
+        <!-- Step 2: Instructor -->
+        <div class="step-content" id="step-2">
+          <h2 style="color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 8px;">Select your instructor</h2>
+          <p style="color: #94a3b8; font-size: 13px; margin-bottom: 24px;">Matches found based on your location filters.</p>
+          <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <div style="flex: 1; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(245,166,35,0.3); border-radius: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer;">
+              <div style="width: 40px; height: 40px; border-radius: 8px; background: #2A3B7C; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff;">SP</div>
+              <div><div style="color: #fff; font-weight: 700; font-size: 14px;">Sofia P.</div><div style="color: #94a3b8; font-size: 11px;">★ 4.9 (Patient)</div></div>
+            </div>
+          </div>
+          <button class="btn-form btn-back" onclick="goToStep(1)">Back</button>
+          <button class="btn-form btn-next" onclick="goToStep(3)">Continue</button>
+        </div>
+
+        <!-- Step 3: Time -->
+        <div class="step-content" id="step-3">
+          <h2 style="color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 8px;">Choose a time slot</h2>
+          <p style="color: #94a3b8; font-size: 13px; margin-bottom: 24px;">Available schedules with Sofia P.</p>
+          <div style="grid-template-columns: repeat(3, 1fr); display: grid; gap: 8px; margin-bottom: 24px;">
+            <div style="padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; text-align: center; color: #fff; font-size: 12px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer;">Mon 9:00 AM</div>
+            <div style="padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; text-align: center; color: #fff; font-size: 12px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer;">Mon 1:00 PM</div>
+            <div style="padding: 10px; background: rgba(245,166,35,0.15); border-radius: 8px; text-align: center; color: #F5A623; font-size: 12px; border: 1px solid #F5A623; cursor: pointer;">Tue 4:00 PM</div>
+          </div>
+          <button class="btn-form btn-back" onclick="goToStep(2)">Back</button>
+          <button class="btn-form btn-next" onclick="goToStep(4)">Continue</button>
+        </div>
+
+        <!-- Step 4: Confirm -->
+        <div class="step-content" id="step-4">
+          <h2 style="color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 16px;">Confirm your lesson</h2>
+          <div style="background: rgba(255,255,255,0.02); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; color: #94a3b8; font-size: 13px; margin-bottom: 24px;">
+            <div>Instructor: <strong style="color: #fff;">Sofia P.</strong></div>
+            <div>Time: <strong style="color: #fff;">Tuesday, 4:00 PM</strong></div>
+            <div>Location: <strong style="color: #fff;" id="confirm-addr">No address provided</strong></div>
+          </div>
+          <button class="btn-form btn-back" onclick="goToStep(3)">Back</button>
+          <button class="btn-form btn-next" style="background: #10B981; box-shadow: 0 4px 15px rgba(16,185,129,0.25);" onclick="alert('Static Modal - Form connected!')">Book with Confirmation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column Modal Banners -->
+    <div style="background: rgba(245,166,35,0.03); border: 1px solid rgba(245,166,35,0.1); border-radius: 20px; padding: 20px; height: max-content;">
+      <h4 style="color: #fff; font-weight: 800; font-size: 13px; margin-bottom: 12px; display: flex; gap: 6px;">⚡ Static Layout Preview</h4>
+      <p style="color: #94a3b8; font-size: 12px; line-height: 1.6;">This interface runs step increments locally using browser client state memory. Standard Divi Code modules hold standalone DOM references to simulate view toggles accurately.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goToStep(num) {
+    // Toggle Active Contents
+    document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('step-' + num).classList.add('active');
+
+    // Update Stepper Visuals
+    const items = document.querySelectorAll('.step-item');
+    items.forEach((item, idx) => {
+      item.classList.remove('active', 'done');
+      const stepIdx = idx + 1;
+      
+      if(stepIdx === num) {
+        item.classList.add('active');
+      } else if(stepIdx < num) {
+        item.classList.add('done');
+      }
+    });
+
+    // Mirror addressing fallback
+    if(num === 4) {
+      const val = document.getElementById('address-input').value || 'Default Location';
+      document.getElementById('confirm-addr').innerText = val;
+    }
+  }
+</script>

@@ -1,0 +1,196 @@
+<!-- ── APEX instructors.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-instructors {
+  position: relative;
+  background-color: rgb(8, 11, 22);
+  padding: 80px 24px;
+  overflow: hidden;
+}
+
+.inst-header {
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.inst-title {
+  color: #fff; font-size: 36px; font-weight: 900;
+  font-family: 'Outfit', sans-serif; margin-bottom: 12px;
+}
+
+/* ── Filter Bar ── */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;
+}
+
+.filter-btn {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  color: #cbd5e1; font-size: 11px; font-weight: 600; padding: 6px 14px;
+  border-radius: 20px; cursor: pointer; transition: all 0.2s;
+}
+
+.filter-btn:hover { border-color: rgba(245,166,35,0.3); color: #fff; }
+
+.filter-btn.active {
+  background: #F5A623; border-color: #F5A623; color: #0d1426;
+}
+
+/* ── Grid ── */
+.inst-cards-grid {
+  display: grid; gap: 20px; max-width: 1200px;
+}
+
+@media (min-width: 576px) { .inst-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .inst-cards-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .inst-cards-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.card-wrap {
+  background: rgba(30, 36, 54, 0.85); border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px; overflow: hidden; backdrop-filter: blur(16px);
+  transition: all 0.3s ease; position: relative; display: flex; flex-direction: column;
+}
+
+.card-wrap:hover {
+  transform: translateY(-4px); border-color: rgba(245, 166, 35, 0.25);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+.top-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(245,166,35,0.3), transparent);
+  transition: all 0.3s;
+}
+
+.card-wrap:hover .top-accent {
+  background: linear-gradient(90deg, transparent, #F5A623, transparent);
+}
+
+.p-box { padding: 20px; }
+
+.avatar {
+  width: 56px; height: 56px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; color: #fff; font-size: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.tag {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  color: #94a3b8; font-size: 10px; padding: 4px 8px; border-radius: 6px;
+}
+
+.card-btn {
+  display: inline-block; text-align: center; width: 100%;
+  padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  text-decoration: none !important; transition: all 0.2s;
+}
+</style>
+
+<div id="apex-instructors">
+  <div class="ambient-orb" style="background: rgba(6,182,212,0.04); width: 450px; height: 450px; top: 10%; right: 10%;"></div>
+
+  <div class="inst-header">
+    <h1 class="inst-title">Find your <span class="text-gradient">perfect instructor</span></h1>
+    <p style="color: #94a3b8; font-size: 14px;">Every instructor has a unique teaching style. Filter by what matters to you.</p>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar" id="filter-bar">
+    <div style="color: #64748b; font-size: 12px;">Filter:</div>
+    <button class="filter-btn active" data-tag="all">All</button>
+    <button class="filter-btn" data-tag="patient">Calm & Patient</button>
+    <button class="filter-btn" data-tag="strict">Strict & Test-Focused</button>
+    <button class="filter-btn" data-tag="anxiety">Great for High-Anxiety</button>
+    <button class="filter-btn" data-tag="parking">Expert Parallel Parking</button>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="inst-cards-grid" id="instructors-grid">
+    
+    <!-- Instructor 1 -->
+    <div class="card-wrap" data-tags="patient,anxiety">
+      <div class="top-accent"></div>
+      <div class="p-box" style="display: flex; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.04);">
+        <div class="avatar" style="background: #2A3B7C;">SP</div>
+        <div>
+          <h3 style="color: #fff; font-weight: 800; font-size: 15px; margin-bottom: 2px;">Sofia P.</h3>
+          <p style="color: #94a3b8; font-size: 11px; margin-bottom: 6px;">Certified G2/G Instructor</p>
+          <div style="color: #F5A623; font-size: 11px;">★★★★★ <span style="color: #fff; font-weight: 700; margin-left: 4px;">4.9</span> <span style="color: #64748b;">(142)</span></div>
+        </div>
+      </div>
+      <div class="p-box" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid rgba(255,255,255,0.04);">
+        <span class="tag">Calm & Patient</span>
+        <span class="tag">High-Anxiety Drivers</span>
+      </div>
+      <div class="p-box">
+        <div style="display: flex; justify-content: space-between; color: #64748b; font-size: 11px; margin-bottom: 16px;">
+          <div>⏱️ 4 yrs exp.</div>
+          <div style="color: #10B981; font-weight: 700;">★ 95% pass rate</div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="#" class="card-btn" style="background: rgba(255,255,255,0.04); color: #fff !important;">Profile</a>
+          <a href="#" class="card-btn" style="background: #F5A623; color: #0d1426 !important;">Book</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructor 2 -->
+    <div class="card-wrap" data-tags="strict,parking">
+      <div class="top-accent"></div>
+      <div class="p-box" style="display: flex; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.04);">
+        <div class="avatar" style="background: #4C1D95;">JT</div>
+        <div>
+          <h3 style="color: #fff; font-weight: 800; font-size: 15px; margin-bottom: 2px;">Jamie T.</h3>
+          <p style="color: #94a3b8; font-size: 11px; margin-bottom: 6px;">Senior Instructor</p>
+          <div style="color: #F5A623; font-size: 11px;">★★★★★ <span style="color: #fff; font-weight: 700; margin-left: 4px;">5.0</span> <span style="color: #64748b;">(98)</span></div>
+        </div>
+      </div>
+      <div class="p-box" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid rgba(255,255,255,0.04);">
+        <span class="tag">Strict & Test-Focused</span>
+        <span class="tag">Expert Parallel Parking</span>
+      </div>
+      <div class="p-box">
+        <div style="display: flex; justify-content: space-between; color: #64748b; font-size: 11px; margin-bottom: 16px;">
+          <div>⏱️ 7 yrs exp.</div>
+          <div style="color: #10B981; font-weight: 700;">★ 98% pass rate</div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="#" class="card-btn" style="background: rgba(255,255,255,0.04); color: #fff !important;">Profile</a>
+          <a href="#" class="card-btn" style="background: #F5A623; color: #0d1426 !important;">Book</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    const filterBar = document.getElementById('filter-bar');
+    const grid = document.getElementById('instructors-grid');
+    const cards = grid.querySelectorAll('.card-wrap');
+
+    filterBar.addEventListener('click', (e) => {
+      if(!e.target.classList.contains('filter-btn')) return;
+
+      // Toggle Active Button
+      filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+
+      const tag = e.target.getAttribute('data-tag');
+
+      cards.forEach(card => {
+        const itemTags = card.getAttribute('data-tags');
+        if (tag === 'all' || itemTags.includes(tag)) {
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  })();
+</script>

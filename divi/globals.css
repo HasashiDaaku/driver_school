@@ -1,0 +1,85 @@
+/* ── APEX DRIVE ACADEMY - GLOBAL DIVI STYLES ── 
+   Paste this into Divi Theme Options -> Custom CSS 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800;900&display=swap');
+
+:root {
+  --navy: 13, 20, 38;
+  --navy-dark: 8, 11, 22;
+  --amber: 245, 166, 35;
+  --cyan: 6, 182, 212;
+  --brand-off-white: #f8fafc;
+  --brand-muted: #94a3b8;
+}
+
+/* ── Base Layer Override ── */
+.et_pb_section {
+  padding: 0 !important; /* Divi padding reset */
+}
+
+/* ── Custom Utilities ── */
+.font-display { font-family: 'Outfit', sans-serif; }
+.font-sans { font-family: 'Inter', sans-serif; }
+
+.bg-navy-dark { background-color: rgb(var(--navy-dark)); }
+.bg-navy { background-color: rgb(var(--navy)); }
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-amber {
+  background: linear-gradient(135deg, #F5A623 0%, #F7B733 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Custom Buttons ── */
+.btn-primary-divi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F5A623 0%, #D08A1B 100%);
+  color: #0d1426 !important;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 12px;
+  text-transform: none;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.01em;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(245,166,35,0.25);
+  text-decoration: none !important;
+}
+
+.btn-primary-divi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245,166,35,0.35);
+  filter: brightness(1.05);
+}
+
+/* ── Ambient Orbs continuous animations ── */
+@keyframes orbBreathing {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.1) translate(-20px, 20px); }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+  animation: orbBreathing 12s infinite ease-in-out;
+}

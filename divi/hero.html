@@ -1,0 +1,125 @@
+<!-- ── APEX hero.html ── 
+     Paste into a Divi Code Module 
+-->
+
+<style>
+#apex-hero {
+  position: relative;
+  min-height: 90vh;
+  background-color: rgb(8, 11, 22);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 24px 60px;
+  overflow: hidden;
+  text-align: center;
+}
+
+#apex-hero .headline {
+  font-size: 48px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -2px;
+  max-width: 600px;
+}
+
+#apex-hero .headline span {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #apex-hero .headline {
+    font-size: 72px;
+  }
+}
+
+#apex-hero .subhead {
+  color: #94a3b8;
+  font-size: 16px;
+  max-width: 500px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+#apex-hero .cta-group {
+  display: flex;
+  gap: 16px;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+  z-index: 10;
+}
+
+@media (min-width: 576px) {
+  #apex-hero .cta-group {
+    flex-direction: row;
+    max-width: 400px;
+  }
+  #apex-hero .cta-group a {
+    flex: 1;
+  }
+}
+
+#apex-hero .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff !important;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+  text-decoration: none !important;
+}
+
+#apex-hero .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Glowing Dashboard Mesh lines ── */
+.dashboard-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(245,166,35,0.02) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(245,166,35,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 1;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+</style>
+
+<div id="apex-hero">
+  <!-- Grid background -->
+  <div class="dashboard-grid"></div>
+
+  <!-- Ambient glowing orbs -->
+  <div class="ambient-orb" style="background: rgba(245,166,35,0.06); width: 400px; height: 400px; top: -100px; left: -100px;"></div>
+  <div class="ambient-orb" style="background: rgba(6,182,212,0.05); width: 350px; height: 350px; bottom: -50px; right: -50px;"></div>
+
+  <!-- Content -->
+  <div style="position: relative; z-index: 10;">
+    <div style="display: inline-block; padding: 4px 12px; background: rgba(245,166,35,0.1); border-radius: 20px; color: #F5A623; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; font-family: 'Outfit';">
+      🟢 Now accepting new students
+    </div>
+
+    <h1 class="headline font-display">
+      Drive <span class="text-gradient-amber">Smarter.</span>
+      <span class="text-gradient">Pass Faster.</span>
+    </h1>
+
+    <p class="subhead font-sans">
+      AI-powered scheduling, transparent rubric tracking, and hand-matched instructors to get you test-ready faster than traditional schools.
+    </p>
+
+    <div class="cta-group">
+      <a href="/book" class="btn-primary-divi">Book First Lesson</a>
+      <a href="/instructors" class="btn-secondary">Meet Instructors</a>
+    </div>
+  </div>
+</div>
