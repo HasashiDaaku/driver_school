@@ -131,3 +131,36 @@ export const useBookingStore = create<BookingStore>()(
     }
   )
 );
+
+/**
+ * Atomic Action Hook
+ * Returns persistent references to all booking actions.
+ * Use this in components that ONLY trigger updates to avoid unnecessary re-renders.
+ */
+export const useBookingActions = () => {
+  const nextStep = useBookingStore((s) => s.nextStep);
+  const prevStep = useBookingStore((s) => s.prevStep);
+  const setStep = useBookingStore((s) => s.setStep);
+  const setPickupAddress = useBookingStore((s) => s.setPickupAddress);
+  const setSelectedInstructor = useBookingStore((s) => s.setSelectedInstructor);
+  const setSelectedSlot = useBookingStore((s) => s.setSelectedSlot);
+  const setTravelTime = useBookingStore((s) => s.setTravelTime);
+  const setIsCalculatingTravel = useBookingStore((s) => s.setIsCalculatingTravel);
+  const confirmBooking = useBookingStore((s) => s.confirmBooking);
+  const reset = useBookingStore((s) => s.reset);
+  const setHasHydrated = useBookingStore((s) => s.setHasHydrated);
+
+  return {
+    nextStep,
+    prevStep,
+    setStep,
+    setPickupAddress,
+    setSelectedInstructor,
+    setSelectedSlot,
+    setTravelTime,
+    setIsCalculatingTravel,
+    confirmBooking,
+    reset,
+    setHasHydrated,
+  };
+};

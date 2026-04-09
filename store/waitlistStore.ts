@@ -47,3 +47,19 @@ export const useWaitlistStore = create<WaitlistStore>((set) => ({
 
   setActiveFormSlotId: (id) => set({ activeFormSlotId: id }),
 }));
+
+/**
+ * Atomic Action Hook
+ * Returns persistent references to waitlist actions.
+ */
+export const useWaitlistActions = () => {
+  const joinWaitlist = useWaitlistStore((s) => s.joinWaitlist);
+  const claimSlot = useWaitlistStore((s) => s.claimSlot);
+  const setActiveFormSlotId = useWaitlistStore((s) => s.setActiveFormSlotId);
+
+  return {
+    joinWaitlist,
+    claimSlot,
+    setActiveFormSlotId,
+  };
+};

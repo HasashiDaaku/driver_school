@@ -34,23 +34,23 @@ export default function DashboardPage() {
   return (
     <div className="relative section-padding bg-brand-dark min-h-screen overflow-hidden noise-bg">
       {/* Ambient top-left corner light */}
-      <div 
+      <div
         className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
-        style={{ 
+        style={{
           position: "absolute",
-          background: "radial-gradient(circle at top left, rgba(255,107,44,0.1), transparent 70%)", 
-          filter: "blur(40px)" 
-        }} 
+          background: "radial-gradient(circle at top left, rgba(255,107,44,0.1), transparent 70%)",
+          filter: "blur(40px)"
+        }}
         aria-hidden="true"
       />
       {/* Ambient bottom-right glow */}
-      <div 
+      <div
         className="absolute bottom-0 right-0 w-[500px] h-[500px] pointer-events-none"
-        style={{ 
+        style={{
           position: "absolute",
-          background: "radial-gradient(circle at bottom right, rgba(59,130,246,0.04), transparent 70%)", 
-          filter: "blur(60px)" 
-        }} 
+          background: "radial-gradient(circle at bottom right, rgba(59,130,246,0.04), transparent 70%)",
+          filter: "blur(60px)"
+        }}
         aria-hidden="true"
       />
 

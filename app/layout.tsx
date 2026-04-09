@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import PlatformBootstrap from "@/components/PlatformBootstrap";
 import { ViewTransitions } from "next-view-transitions";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import AnimationProvider from "@/components/providers/AnimationProvider";
 import DynamicCursorGlow from "@/components/ui/DynamicCursorGlow";
 
 const inter = Inter({
@@ -84,8 +85,8 @@ export default function RootLayout({
         <head>
           <link rel="preconnect" href="https://maps.googleapis.com" />
           <link rel="preconnect" href="https://maps.gstatic.com" crossOrigin="anonymous" />
-          {/* Preemptive Asset Priming: Download the hero model while the JS hydrates */}
-          <link rel="preload" href="/models/car_test.glb" as="fetch" crossOrigin="anonymous" />
+          {/* Preemptive Asset Priming: Download the high-fidelity hero model while the JS hydrates */}
+          <link rel="preload" href="/models/Volkswagen_T-Roc_fast.obj" as="fetch" crossOrigin="anonymous" />
         </head>
         <body className={`${inter.variable} ${montserrat.variable} bg-brand-dark text-brand-off-white font-sans antialiased min-h-screen`}>
           <noscript>
@@ -94,20 +95,22 @@ export default function RootLayout({
             </div>
           </noscript>
           <SmoothScrollProvider>
-            {/* Accessibility: Skip to Content Link for keyboard users */}
-            <a href="#main-content" className="skip-to-content">
-              Skip to content
-            </a>
+            <AnimationProvider>
+              {/* Accessibility: Skip to Content Link for keyboard users */}
+              <a href="#main-content" className="skip-to-content">
+                Skip to content
+              </a>
 
-            {/* Boots the Composite Pattern module tree on first render */}
-            <PlatformBootstrap />
-            <DynamicCursorGlow />
-            <Navbar />
-            <main id="main-content" className="relative pt-16">
-              {children}
-            </main>
+              {/* Boots the Composite Pattern module tree on first render */}
+              <PlatformBootstrap />
+              <DynamicCursorGlow />
+              <Navbar />
+              <main id="main-content" className="relative pt-16">
+                {children}
+              </main>
 
-            <Footer />
+              <Footer />
+            </AnimationProvider>
           </SmoothScrollProvider>
         </body>
       </html>

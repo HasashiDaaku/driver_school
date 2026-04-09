@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 
 const testimonials = [
@@ -59,7 +59,7 @@ export default function TestimonialsSection() {
       <div className="absolute bottom-[-10%] left-[-10%] w-[450px] h-[450px] pointer-events-none bg-radial-gradient from-cyan/5 to-transparent filter blur-3xl opacity-30" />
 
       {/* Header */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -72,7 +72,7 @@ export default function TestimonialsSection() {
         <h2 className="font-display text-4xl sm:text-5xl font-black text-white leading-[1.1]">
           What students <em className="text-gradient not-italic">say</em>
         </h2>
-      </motion.div>
+      </m.div>
 
       {/* Marquee carousel */}
       <div className="relative overflow-hidden">
@@ -91,7 +91,7 @@ export default function TestimonialsSection() {
           style={{ width: "max-content" }}
         >
           {doubled.map((t, i) => (
-            <motion.div
+            <m.div
               key={`${t.id}-${i}`}
               whileHover={{ y: -4, scale: 1.015 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
@@ -122,7 +122,7 @@ export default function TestimonialsSection() {
                   <div className="text-brand-muted text-[11px]">Age {t.age} · {t.instructorName}</div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

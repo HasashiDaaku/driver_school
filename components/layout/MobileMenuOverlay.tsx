@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { m, Variants } from "framer-motion";
 import { Link } from "next-view-transitions";
 import { X, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -52,7 +52,7 @@ const linkItemVariants: Variants = {
 
 export default function MobileMenuOverlay({ onClose, pathname }: MobileMenuOverlayProps) {
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       animate="visible"
       exit="hidden"
@@ -60,7 +60,7 @@ export default function MobileMenuOverlay({ onClose, pathname }: MobileMenuOverl
       className="fixed inset-0 z-[60] bg-navy-dark/98 backdrop-blur-2xl flex flex-col pt-24 px-6 overflow-hidden"
     >
       {/* ── Liquid Light Orbs (Continuous Background physics) ── */}
-      <motion.div
+      <m.div
         className="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] pointer-events-none"
         style={{
           background: "radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%)",
@@ -74,7 +74,7 @@ export default function MobileMenuOverlay({ onClose, pathname }: MobileMenuOverl
         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
       />
 
-      <motion.div
+      <m.div
         className="absolute bottom-[-10%] left-[-10%] w-[350px] h-[350px] pointer-events-none"
         style={{
           background: "radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)",
@@ -106,7 +106,7 @@ export default function MobileMenuOverlay({ onClose, pathname }: MobileMenuOverl
           const counter = String(index + 1).padStart(2, '0');
           
           return (
-            <motion.div key={link.href} variants={linkItemVariants} className="relative group">
+            <m.div key={link.href} variants={linkItemVariants} className="relative group">
               <Link
                 href={link.href}
                 onClick={onClose}
@@ -122,11 +122,11 @@ export default function MobileMenuOverlay({ onClose, pathname }: MobileMenuOverl
                 </span>
                 {link.label}
               </Link>
-            </motion.div>
+            </m.div>
           );
         })}
 
-        <motion.div variants={linkItemVariants} className="w-full max-w-xs mt-4">
+        <m.div variants={linkItemVariants} className="w-full max-w-xs mt-4">
           <Link
             href="/book"
             onClick={onClose}
@@ -135,17 +135,17 @@ export default function MobileMenuOverlay({ onClose, pathname }: MobileMenuOverl
             Book Now
             <ChevronRight className="w-4 h-4" />
           </Link>
-        </motion.div>
+        </m.div>
       </nav>
 
       {/* ── Bottom footer micro-copy ── */}
-      <motion.div 
+      <m.div 
         variants={linkItemVariants}
         className="border-t border-white/4 pt-4 pb-6 px-4 flex justify-between items-center text-gray-500 text-xs"
       >
         <span>Apex Drive Academy</span>
         <span>© {new Date().getFullYear()}</span>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

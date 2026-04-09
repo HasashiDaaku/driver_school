@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { openSlots, addToWaitlist } from "@/lib/data/waitlist";
 import { getInstructorById } from "@/lib/data/instructors";
@@ -90,7 +90,7 @@ export default function WaitlistPage() {
               const isFormOpen = activeFormSlotId === slot.id;
 
               return (
-                <motion.div
+                <m.div
                   key={slot.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -178,7 +178,7 @@ export default function WaitlistPage() {
                   {/* Waitlist join form */}
                   <AnimatePresence>
                     {isFormOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -229,10 +229,10 @@ export default function WaitlistPage() {
                             Notify Me When Available
                           </button>
                         </div>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface ProgressHeaderProps {
   percentage: number;
@@ -66,7 +66,7 @@ export default function ProgressHeader({
               strokeWidth="10"
             />
             {/* Progress arc */}
-            <motion.circle
+            <m.circle
               cx="65"
               cy="65"
               r={radius}
@@ -83,14 +83,14 @@ export default function ProgressHeader({
           </svg>
           {/* Center text */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <motion.span
+            <m.span
               className="text-2xl font-black text-white"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
             >
               {percentage}%
-            </motion.span>
+            </m.span>
             <span className="text-gray-500 text-[10px] font-semibold text-center leading-tight px-1 tracking-wide">
               Readiness
             </span>
@@ -123,7 +123,7 @@ export default function ProgressHeader({
                 {lessonsCompleted} <span className="text-gray-500 text-sm">/ {totalLessons}</span>
               </div>
               <div className="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden">
-                <motion.div
+                <m.div
                   className="h-full bg-gradient-to-r from-brand-orange to-brand-orange-light rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${(lessonsCompleted / totalLessons) * 100}%` }}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { m, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Link } from "next-view-transitions";
 
 import { ChevronRight, Shield, Clock, Star } from "lucide-react";
@@ -25,31 +25,33 @@ const stats = [
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isSceneReady, setIsSceneReady] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
+  // Sync scroll progress to motion value (no state update needed for 3D)
   const { scrollY, scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
-  });
-
-  // Sync scroll progress to state using the optimized motion engine
-  useMotionValueEvent(scrollYProgress, "change", (latest: number) => {
-    setScrollProgress(latest);
   });
 
   // PRODUCTION HYGIENE: Force-trigger a layout recalculation after hydration
   // to ensure Framer Motion's useScroll hook detects the 'relative' container
   // context correctly and silences the 'non-static position' warning.
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let rafId: number;
+    const triggerSync = () => {
       if (typeof window !== "undefined") {
         window.dispatchEvent(new Event("resize"));
       }
       setIsSceneReady(true);
-    }, 80);
-    return () => clearTimeout(timer);
+    };
+
+    // Use double-RAF to ensure browser has completed initial layout/paint
+    rafId = requestAnimationFrame(() => {
+      rafId = requestAnimationFrame(triggerSync);
+    });
+
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   // Orb 1 moves slightly upwards
@@ -101,7 +103,7 @@ export default function HeroSection() {
       />
 
       {/* ── Amber orb top-right */}
-      <motion.div
+      <m.div
         className="absolute top-[10%] right-[5%] w-[550px] h-[550px] rounded-full pointer-events-none"
         style={{
           background: "radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 62%)",
@@ -112,7 +114,7 @@ export default function HeroSection() {
       />
 
       {/* ── Deep navy cool orb bottom-left */}
-      <motion.div
+      <m.div
         className="absolute bottom-[10%] left-[3%] w-[420px] h-[420px] rounded-full pointer-events-none"
         style={{
           background: "radial-gradient(circle, rgba(36,51,112,0.45) 0%, transparent 65%)",
@@ -123,7 +125,7 @@ export default function HeroSection() {
       />
 
       {/* ── Cyan ambient glow for high-end contrast ── */}
-      <motion.div
+      <m.div
         className="absolute top-[35%] right-[15%] w-[480px] h-[480px] rounded-full pointer-events-none"
         style={{
           background: "radial-gradient(circle, rgba(6,182,212,0.07) 0%, transparent 70%)",
@@ -138,13 +140,20 @@ export default function HeroSection() {
       />
 
 
+      <m.div 
+        className="absolute inset-0 z-0 pointer-events-none hidden lg:block"
+        style={{ width: "100dvw", height: "100%", opacity: isSceneReady ? 1 : 0 }}
+      >
+        <CarScene scrollProgress={scrollYProgress} className="w-full h-full" />
+      </m.div>
+
       {/* ── Main grid ──────────────────────────────────────────── */}
       <div className="container-max w-full px-6 sm:px-10 lg:px-12 relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-0 items-start pt-2 pb-20 lg:pt-4 lg:pb-24">
 
 
 
         {/* ── Left: Copy ─────────────────────────────────────── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: -28 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -152,7 +161,7 @@ export default function HeroSection() {
         >
 
           {/* Eyebrow */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -162,17 +171,17 @@ export default function HeroSection() {
             <span className="text-amber/70 text-xs font-semibold tracking-[0.2em] uppercase">
               Now accepting new students
             </span>
-          </motion.div>
+          </m.div>
 
           {/* Headline */}
           <h1 className="font-display text-[3rem] sm:text-[4rem] lg:text-[4.8rem] leading-[1.0] font-black text-white mb-4 tracking-tight">
-            <motion.span variants={containerVariants(0.25)} initial="hidden" animate="visible" className="inline-block">
+            <m.span variants={containerVariants(0.25)} initial="hidden" animate="visible" className="inline-block">
               {"Drive".split("").map((c, i) => (
-                <motion.span key={i} variants={letterVariant} className="inline-block">{c}</motion.span>
+                <m.span key={i} variants={letterVariant} className="inline-block">{c}</m.span>
               ))}
-            </motion.span>
+            </m.span>
             <br />
-            <motion.span 
+            <m.span 
               variants={{
                 hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
                 visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.45, ease: "easeOut", delay: 0.55 } }
@@ -182,18 +191,18 @@ export default function HeroSection() {
               className="text-gradient inline-block"
             >
               Smarter.
-            </motion.span>
+            </m.span>
             <br />
 
-            <motion.span variants={containerVariants(0.9)} initial="hidden" animate="visible" className="text-white/90 font-light text-[2.2rem] sm:text-[3rem] lg:text-[3.4rem] inline-block">
+            <m.span variants={containerVariants(0.9)} initial="hidden" animate="visible" className="text-white/90 font-light text-[2.2rem] sm:text-[3rem] lg:text-[3.4rem] inline-block">
               {"Pass Faster.".split(" ").map((word, wIdx) => (
                 <span key={wIdx} className="inline-block mr-2 last:mr-0">
                   {word.split("").map((c, cIdx) => (
-                    <motion.span key={cIdx} variants={letterVariant} className="inline-block">{c}</motion.span>
+                    <m.span key={cIdx} variants={letterVariant} className="inline-block">{c}</m.span>
                   ))}
                 </span>
               ))}
-            </motion.span>
+            </m.span>
           </h1>
 
 
@@ -230,20 +239,18 @@ export default function HeroSection() {
               4.9 / 5 average rating
             </span>
           </div>
-        </motion.div>
+        </m.div>
 
-        {/* ── Right: 3D Car ─────────────────────────────────── */}
-        <motion.div
+        {/* ── Right Column Pillar (Empty spacer for 3D alignment) ────── */}
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: isSceneReady ? 1 : 0 }}
           transition={{ duration: 1.2, delay: 0.1 }}
           className="hidden lg:flex items-center justify-center relative"
           style={{ height: "72vh", minHeight: "440px" }}
         >
-          {isSceneReady && <CarScene scrollProgress={scrollProgress} className="w-full h-full" />}
-
           {/* Floating pill — top right */}
-          <motion.div
+          <m.div
             className="absolute top-[16%] right-[-2%] z-20"
             animate={{ y: [0, -7, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -256,10 +263,10 @@ export default function HeroSection() {
               </div>
               <div className="text-white text-sm font-bold">93% Pass Rate</div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Floating pill — bottom left */}
-          <motion.div
+          <m.div
             className="absolute bottom-[16%] left-[-2%] z-20"
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 4, repeat: Infinity, delay: 1.8, ease: "easeInOut" }}
@@ -269,9 +276,9 @@ export default function HeroSection() {
 
               <div className="text-white text-sm font-bold">Slots in seconds</div>
             </div>
-          </motion.div>
+          </m.div>
 
-        </motion.div>
+        </m.div>
       </div>
 
       {/* ── Bottom stats bar ─────────────────────────────────── */}

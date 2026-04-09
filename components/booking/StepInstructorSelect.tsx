@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Star, ChevronRight, ChevronLeft } from "lucide-react";
 import { instructors } from "@/lib/data/instructors";
 import { useBookingStore } from "@/store/bookingStore";
@@ -43,23 +43,21 @@ export default function StepInstructorSelect({ onNext, onBack }: StepInstructorS
         {instructors.map((instructor) => {
           const isSelected = selectedInstructorId === instructor.id;
           return (
-            <motion.button
+            <m.button
               key={instructor.id}
               onClick={() => handleSelect(instructor.id)}
               whileHover={{ y: -4, scale: 1.02 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
-                isSelected
+              className={`text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer ${isSelected
                   ? "border-brand-orange bg-brand-orange/[0.08] shadow-[0_8px_24px_rgba(245,166,35,0.08)]"
                   : "border-white/8 bg-brand-slate/20 hover:border-white/20 hover:bg-brand-slate/30"
-              }`}
+                }`}
             >
               <div className="flex items-start gap-3 mb-3">
                 {/* Selection indicator */}
                 <div
-                  className={`mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${
-                    isSelected ? "border-brand-orange bg-brand-orange" : "border-gray-500"
-                  }`}
+                  className={`mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${isSelected ? "border-brand-orange bg-brand-orange" : "border-gray-500"
+                    }`}
                 >
                   {isSelected && (
                     <div className="w-1.5 h-1.5 rounded-full bg-white" />
@@ -91,7 +89,7 @@ export default function StepInstructorSelect({ onNext, onBack }: StepInstructorS
                   <StyleTag key={tag} label={tag} size="sm" />
                 ))}
               </div>
-            </motion.button>
+            </m.button>
           );
         })}
       </div>

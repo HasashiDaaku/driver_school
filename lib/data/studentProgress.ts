@@ -5,6 +5,8 @@
  * In production, this is fetched per authenticated user from PostgreSQL.
  */
 
+import { deepFreeze } from "@/lib/utils";
+
 export type RubricItemState = "pass" | "fail" | "pending";
 
 export interface StudentProgress {
@@ -23,7 +25,7 @@ export interface StudentProgress {
   completedQuizzes: string[];
 }
 
-export const mockStudentProgress: StudentProgress = {
+export const mockStudentProgress: StudentProgress = deepFreeze({
   studentId: "student-001",
   firstName: "Alex",
   lastName: "Morgan",
@@ -68,4 +70,4 @@ export const mockStudentProgress: StudentProgress = {
     "prk-003": "pending",
     "prk-004": "pending",
   },
-};
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Link from "next/link";
 import { Star, ChevronRight } from "lucide-react";
 import { instructors } from "@/lib/data/instructors";
@@ -20,7 +20,7 @@ export default function InstructorPreviewSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr">
           {/* Tile 1: Header/Intro (Span 2) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -48,11 +48,11 @@ export default function InstructorPreviewSection() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Tile 2 & 3: Instructors 1 & 2 */}
           {preview.slice(0, 2).map((instructor, i) => (
-            <motion.div
+            <m.div
               key={instructor.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -61,11 +61,11 @@ export default function InstructorPreviewSection() {
               className="lg:col-span-1"
             >
               <InstructorCard instructor={instructor} />
-            </motion.div>
+            </m.div>
           ))}
 
           {/* Tile 4: Stat Card (Span 2) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -84,11 +84,11 @@ export default function InstructorPreviewSection() {
             <p className="text-brand-muted text-sm leading-relaxed max-w-sm">
               Our split-payment certified booking paths map students to instructors who fit their driving profile perfectly.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Tile 5: Instructor 3 */}
           {preview.slice(2, 3).map((instructor, i) => (
-            <motion.div
+            <m.div
               key={instructor.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -97,11 +97,11 @@ export default function InstructorPreviewSection() {
               className="lg:col-span-1"
             >
               <InstructorCard instructor={instructor} />
-            </motion.div>
+            </m.div>
           ))}
 
           {/* Tile 6: Action CTA (Span 1) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -121,7 +121,7 @@ export default function InstructorPreviewSection() {
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
       </div>

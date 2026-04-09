@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { platform } from "@/lib/modules/DriverSchoolPlatform";
+import { logger } from "@/lib/modules/SystemLogger";
 
 /**
  * PlatformBootstrap — Client Component
@@ -17,6 +18,7 @@ import { platform } from "@/lib/modules/DriverSchoolPlatform";
  */
 export default function PlatformBootstrap() {
   useEffect(() => {
+    logger.log("Platform Boot Sequence Initiated");
     platform.activate();
   }, []); // empty deps = runs once on mount
 

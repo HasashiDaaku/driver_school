@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, Star, Trophy, Zap } from "lucide-react";
 import { LessonPackage } from "@/lib/data/packages";
 import { usePaymentStore } from "@/store/paymentStore";
@@ -17,7 +17,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
   const Icon = iconMap[pkg.iconName as keyof typeof iconMap] || Zap;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -97,6 +97,6 @@ export default function PackageCard({ pkg }: PackageCardProps) {
           Get Started
         </button>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

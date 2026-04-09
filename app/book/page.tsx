@@ -2,7 +2,7 @@
 
 import { useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useBookingStore } from "@/store/bookingStore";
 import StepAddressInput from "@/components/booking/StepAddressInput";
 import StepInstructorSelect from "@/components/booking/StepInstructorSelect";
@@ -125,7 +125,7 @@ function BookingWizard() {
               <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-brand-orange/70 to-transparent" />
               <div className="p-6 sm:p-8">
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={step}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -136,7 +136,7 @@ function BookingWizard() {
                     {step === 2 && <StepInstructorSelect onNext={nextStep} onBack={prevStep} />}
                     {step === 3 && <StepTimeSlotPicker onNext={nextStep} onBack={prevStep} />}
                     {step === 4 && <StepConfirm onBack={prevStep} />}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
             </div>

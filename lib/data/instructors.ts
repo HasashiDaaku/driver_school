@@ -5,6 +5,8 @@
  * In production, this would be fetched from PostgreSQL via Prisma.
  */
 
+import { deepFreeze } from "@/lib/utils";
+
 export type TeachingStyleTag =
   | "Calm & Patient"
   | "Strict & Test-Focused"
@@ -35,7 +37,7 @@ export interface Instructor {
   passRate: number; // percentage
 }
 
-export const instructors: Instructor[] = [
+export const instructors: Instructor[] = deepFreeze([
   {
     id: "instructor-001",
     name: "Marcus Chen",
@@ -108,7 +110,7 @@ export const instructors: Instructor[] = [
     lessonsTaught: 2104,
     passRate: 89,
   },
-];
+]);
 
 /** Lookup helper: get instructor by ID */
 export function getInstructorById(id: string): Instructor | undefined {

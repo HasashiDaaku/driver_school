@@ -1,18 +1,22 @@
 "use client";
 
 import { useRef, useEffect, Suspense, useMemo } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useGLTF, useAnimations, Environment, ContactShadows } from "@react-three/drei";
-import { useReducedMotion } from "framer-motion";
+import { Canvas, useFrame, useThree, useLoader } from "@react-three/fiber";
+import { Environment, ContactShadows } from "@react-three/drei";
+import { useReducedMotion, MotionValue } from "framer-motion";
 import * as THREE from "three";
+// @ts-ignore
+import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader";
+// @ts-ignore
+import { MTLLoader } from "three/examples/jsm/loaders/MTLLoader";
 
 /* ─── Types ──────────────────────────────────────────────────────── */
 interface CarModelProps {
-  scrollProgress: number; // 0‥1, drives model Y rotation
+  scrollProgress: number | MotionValue<number>; // 0‥1, drives model Y rotation
 }
 
 interface CarSceneProps {
-  scrollProgress?: number;
+  scrollProgress?: number | MotionValue<number>;
   className?: string;
 }
 
@@ -27,54 +31,132 @@ function CarModel({ scrollProgress }: CarModelProps) {
   const timerRef = useRef<any>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  // Load the GLB (textures + rig included)
-  const { scene, animations } = useGLTF("/models/car_test.glb");
+  // Ref to track the assembly progress (0 to 1)
+  const assemblyRef = useRef({
+    progress: 0,
+    started: false,
+    initialTransforms: new Map<THREE.Object3D, { pos: THREE.Vector3, quat: THREE.Quaternion, offset: THREE.Vector3, rotOffset: THREE.Euler }>()
+  });
 
-  // Wire up animations
-  const { mixer, actions } = useAnimations(animations, groupRef);
+  // Load the High-Fidelity OBJ + MTL
+  const materials = useLoader(MTLLoader, "/models/Volkswagen_T-Roc.mtl");
+  const object = useLoader(OBJLoader, "/models/Volkswagen_T-Roc_fast.obj", (loader) => {
+    materials.preload();
+    loader.setMaterials(materials);
+  });
+
+  // Material Sanitization & Assembly Initialization
+  useEffect(() => {
+    if (!object) return;
+
+    const transforms = assemblyRef.current.initialTransforms;
+    transforms.clear();
+
+    object.traverse((child: THREE.Object3D) => {
+      if ((child as THREE.Mesh).isMesh) {
+        const mesh = child as THREE.Mesh;
+
+        // Recompute normals for the minified 'fast' OBJ
+        mesh.geometry.computeVertexNormals();
+
+        // 1. Cache original transform
+        transforms.set(mesh, {
+          pos: mesh.position.clone(),
+          quat: mesh.quaternion.clone(),
+          // 2. Generate cinematic "scatter" offsets
+          offset: new THREE.Vector3(
+            (Math.random() - 0.5) * 4,
+            (Math.random() - 0.5) * 4,
+            (Math.random() - 0.5) * 4
+          ),
+          rotOffset: new THREE.Euler(
+            Math.random() * Math.PI,
+            Math.random() * Math.PI,
+            Math.random() * Math.PI
+          )
+        });
+
+        // 3. Apply high-gloss palette
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach(m => {
+          if (m instanceof THREE.MeshPhongMaterial) {
+            m.shininess = 60;
+            m.transparent = false;
+          } else if (m instanceof THREE.MeshStandardMaterial) {
+            m.roughness = 0.2;
+            m.metalness = 0.8;
+            m.transparent = false;
+          }
+        });
+      }
+    });
+
+    assemblyRef.current.started = true;
+  }, [object]);
 
   // Initialize Timer
   useEffect(() => {
-    // @ts-ignore - THREE.Timer is dynamic in some builds
+    // @ts-ignore
     if ((THREE as any).Timer) {
       timerRef.current = new (THREE as any).Timer();
     }
   }, []);
 
   // Measure size
-  const box = new THREE.Box3().setFromObject(scene);
+  const box = new THREE.Box3().setFromObject(object);
   const size = new THREE.Vector3();
   box.getSize(size);
   const isEmpty = size.length() < 0.1;
 
-  // Play first animation on mount
-  useEffect(() => {
-    const firstClip = animations[0];
-    if (firstClip && actions[firstClip.name]) {
-      const action = actions[firstClip.name]!;
-      action.timeScale = 0.45;
-      action.play();
-    }
-    return () => {
-      mixer.stopAllAction();
-    };
-  }, [actions, animations, mixer]);
-
-  // Scroll-driven rotation + subtle idle float
+  // Assembly + Scroll-driven rotation + subtle idle float
   useFrame((state, delta) => {
     let elapsed = state.clock.elapsedTime;
-    
-    // Use modern Timer if available
+
     if (timerRef.current) {
       timerRef.current.update(state.clock.elapsedTime * 1000);
       elapsed = timerRef.current.getElapsed();
     }
 
-    const targetY = scrollProgress * Math.PI * 2;
+    // A. Handle Assembly Animation (2.0s duration)
+    if (assemblyRef.current.started && assemblyRef.current.progress < 1) {
+      // Speed up assembly slightly if reduced motion is preferred, or just skip it
+      const speed = shouldReduceMotion ? 2.5 : 0.8;
+      assemblyRef.current.progress = Math.min(1, assemblyRef.current.progress + delta * speed);
+
+      const p = assemblyRef.current.progress;
+      // Exponential smoothing for "locking in" feel
+      const t = 1 - Math.pow(1 - p, 3);
+
+      assemblyRef.current.initialTransforms.forEach((data, mesh) => {
+        // Position: Start + Offset * (1-t) -> Start
+        mesh.position.lerpVectors(
+          data.pos.clone().add(data.offset.clone().multiplyScalar(1 - t)),
+          data.pos,
+          t
+        );
+
+        // Rotation: Slightly jittered -> Original
+        if (t < 1) {
+          mesh.rotation.set(
+            data.rotOffset.x * (1 - t) + data.quat.x,
+            data.rotOffset.y * (1 - t) + data.quat.y,
+            data.rotOffset.z * (1 - t) + data.quat.z
+          );
+        } else {
+          mesh.quaternion.copy(data.quat);
+        }
+      });
+    }
+
+    // B. Handle Scroll and Idle
+    const rawProgress = typeof scrollProgress === "number"
+      ? scrollProgress
+      : scrollProgress.get();
+
+    const targetY = rawProgress * Math.PI * 2;
 
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetY, 0.04);
-      // Accessibility: Disable passive bobbing if reduced motion is preferred
       groupRef.current.position.y = shouldReduceMotion ? -0.55 : Math.sin(elapsed * 0.6) * 0.04;
     }
     if (fallbackRef.current) {
@@ -116,13 +198,18 @@ function CarModel({ scrollProgress }: CarModelProps) {
 
   return (
     <group ref={groupRef}>
-      <primitive object={scene} scale={[1.4, 1.4, 1.4]} position={[0, -0.55, 0]} rotation={[0, Math.PI * 0.15, 0]} />
+      <primitive
+        object={object}
+        scale={[0.18, 0.18, 0.18]}
+        position={[1.6, -0.45, 0]}
+        rotation={[0, Math.PI * 1.5, 0]}
+      />
     </group>
   );
 }
 
 /* ─── AmbientParticles ────────────────────────────────────────────── */
-function AmbientParticles({ count = 2000 }) {
+function AmbientParticles({ count = 1200 }) {
   const pointsRef = useRef<THREE.Points>(null);
   const timerRef = useRef<any>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -181,7 +268,7 @@ function AmbientParticles({ count = 2000 }) {
 
   useFrame((state) => {
     if (!pointsRef.current || shouldReduceMotion) return;
-    
+
     let elapsed = state.clock.elapsedTime;
     if (timerRef.current) {
       timerRef.current.update(state.clock.elapsedTime * 1000);
@@ -246,7 +333,13 @@ export default function CarScene({ scrollProgress = 0, className = "" }: CarScen
     <div className={`w-full h-full ${className}`} aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0.6, 3.2], fov: 38 }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+          stencil: false,
+          depth: true
+        }}
         dpr={[1, 1.5]}
         style={{ background: "transparent" }}
         /**
@@ -275,7 +368,15 @@ export default function CarScene({ scrollProgress = 0, className = "" }: CarScen
         <Suspense fallback={null}>
           <AmbientParticles />
           <CarModel scrollProgress={scrollProgress} />
-          <ContactShadows position={[0, -0.56, 0]} opacity={0.55} scale={5} blur={2.5} far={1.5} color="#000000" />
+          <ContactShadows
+            position={[0, -0.56, 0]}
+            opacity={0.5}
+            scale={4.8}
+            blur={2}
+            far={1.2}
+            resolution={128}
+            color="#000000"
+          />
           <Environment preset="city" />
         </Suspense>
       </Canvas>
@@ -283,4 +384,3 @@ export default function CarScene({ scrollProgress = 0, className = "" }: CarScen
   );
 }
 
-useGLTF.preload("/models/car_test.glb");

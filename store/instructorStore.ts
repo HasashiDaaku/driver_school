@@ -55,3 +55,21 @@ export const useInstructorStore = create<InstructorStore>((set) => ({
 
   setVideoModalOpen: (open) => set({ videoModalOpen: open }),
 }));
+
+/**
+ * Atomic Action Hook
+ * Returns persistent references to instructor actions.
+ */
+export const useInstructorActions = () => {
+  const setSelectedInstructor = useInstructorStore((s) => s.setSelectedInstructor);
+  const toggleFilter = useInstructorStore((s) => s.toggleFilter);
+  const clearFilters = useInstructorStore((s) => s.clearFilters);
+  const setVideoModalOpen = useInstructorStore((s) => s.setVideoModalOpen);
+
+  return {
+    setSelectedInstructor,
+    toggleFilter,
+    clearFilters,
+    setVideoModalOpen,
+  };
+};

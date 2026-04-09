@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, Play, Video } from "lucide-react";
 import { Instructor } from "@/lib/data/instructors";
 import StyleTag from "./StyleTag";
@@ -17,7 +17,7 @@ export default function VideoModal({ isOpen, onClose, instructor }: VideoModalPr
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             key="backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -27,7 +27,7 @@ export default function VideoModal({ isOpen, onClose, instructor }: VideoModalPr
           />
 
           {/* Modal */}
-          <motion.div
+          <m.div
             key="modal"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -93,7 +93,7 @@ export default function VideoModal({ isOpen, onClose, instructor }: VideoModalPr
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

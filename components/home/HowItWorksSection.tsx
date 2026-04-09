@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 
 
 import { Package, UserCheck, CalendarCheck } from "lucide-react";
@@ -34,6 +34,30 @@ export default function HowItWorksSection() {
     offset: ["start 75%", "end 35%"]
   });
 
+  const bgColors = [
+    useTransform(scrollYProgress, [0, 0.05], ["rgba(20,31,66,0.8)", "rgb(245,166,35)"]),
+    useTransform(scrollYProgress, [0.45, 0.55], ["rgba(20,31,66,0.8)", "rgb(245,166,35)"]),
+    useTransform(scrollYProgress, [0.95, 1.0], ["rgba(20,31,66,0.8)", "rgb(245,166,35)"]),
+  ];
+
+  const iconColors = [
+    useTransform(scrollYProgress, [0, 0.05], ["#F5A623", "#141F42"]),
+    useTransform(scrollYProgress, [0.45, 0.55], ["#F5A623", "#141F42"]),
+    useTransform(scrollYProgress, [0.95, 1.0], ["#F5A623", "#141F42"]),
+  ];
+
+  const borderColors = [
+    useTransform(scrollYProgress, [0, 0.05], ["rgba(245,166,35,0.2)", "rgba(245,166,35,1)"]),
+    useTransform(scrollYProgress, [0.45, 0.55], ["rgba(245,166,35,0.2)", "rgba(245,166,35,1)"]),
+    useTransform(scrollYProgress, [0.95, 1.0], ["rgba(245,166,35,0.2)", "rgba(245,166,35,1)"]),
+  ];
+
+  const badgeBorders = [
+    useTransform(scrollYProgress, [0, 0.05], ["1px solid transparent", "1px solid #141F42"]),
+    useTransform(scrollYProgress, [0.45, 0.55], ["1px solid transparent", "1px solid #141F42"]),
+    useTransform(scrollYProgress, [0.95, 1.0], ["1px solid transparent", "1px solid #141F42"]),
+  ];
+
   return (
     <section
       className="relative section-padding overflow-hidden noise-bg"
@@ -64,7 +88,7 @@ export default function HowItWorksSection() {
 
       <div className="container-max px-6 sm:px-10 relative z-10">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -77,70 +101,71 @@ export default function HowItWorksSection() {
           <h2 className="font-display text-4xl sm:text-5xl font-black text-white leading-[1.1]">
             From sign-up to <em className="text-gradient not-italic">test day</em>
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Steps — horizontal layout */}
-        <div className="relative" ref={containerRef} style={{ position: "relative" }}>
+        <div className="relative" ref={containerRef}>
           {/* Connecting line (Desktop) */}
-          <svg 
-            className="hidden lg:block absolute top-[2.1rem] left-[4.5rem] right-[4.5rem] h-[3px] w-[calc(100%-9rem)] pointer-events-none" 
-            viewBox="0 0 100 2" 
-            preserveAspectRatio="none"
-          >
-            {/* Background path (faint) */}
-            <path d="M 0,1 L 100,1" stroke="rgba(245,166,35,0.08)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            
-            {/* Animated path */}
-            <motion.path
-              d="M 0,1 L 100,1"
-              stroke="#F5A623"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-              style={{ pathLength: scrollYProgress }}
-              filter="drop-shadow(0 0 5px rgba(245,166,35,0.6))"
-            />
-          </svg>
+          <div className="hidden lg:block absolute top-[2.1rem] left-0 w-full px-[16.66%] pointer-events-none">
+            <div className="relative w-full h-[2px] bg-amber/10 rounded-full overflow-hidden">
+              <m.div 
+                className="absolute inset-y-0 left-0 bg-amber"
+                style={{ 
+                  width: "100%",
+                  scaleX: scrollYProgress, 
+                  transformOrigin: "left",
+                  boxShadow: "0 0 8px rgba(245,166,35,0.4)"
+                }} 
+              />
+            </div>
+          </div>
 
           <div className="grid sm:grid-cols-3 gap-10 lg:gap-16">
             {steps.map((step, i) => {
 
               const Icon = step.icon;
               return (
-                <motion.div
+                <m.div
                   key={step.step}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.55, delay: i * 0.12 }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="cursor-default group"
+                  className="cursor-default group flex flex-col items-center text-center"
                 >
                   {/* Step number + icon row */}
-                  <div className="flex items-center gap-4 mb-6">
+                  <div className="flex items-center justify-center mb-6">
                     <div className="relative flex-shrink-0">
-                      <div
+                      <m.div
                         className="w-[4.2rem] h-[4.2rem] rounded-2xl flex items-center justify-center border"
                         style={{
-                          background: "rgba(20,31,66,0.8)",
-                          borderColor: "rgba(245,166,35,0.2)",
+                          backgroundColor: bgColors[i],
+                          borderColor: borderColors[i],
                           boxShadow: "0 0 24px rgba(245,166,35,0.06)",
                         }}
                       >
-                        <Icon className="w-5 h-5 text-amber" />
-                      </div>
+                        <m.div style={{ color: iconColors[i] }}>
+                          <Icon className="w-5 h-5" />
+                        </m.div>
+                      </m.div>
                       {/* Step badge */}
-                      <div
+                      <m.div
                         className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black"
-                        style={{ background: "#F5A623", color: "#0E1631" }}
+                        style={{ 
+                          background: "#F5A623", 
+                          color: "#0E1631",
+                          border: badgeBorders[i]
+                        }}
                       >
                         {i + 1}
-                      </div>
+                      </m.div>
                     </div>
                   </div>
 
                   <h3 className="text-white font-bold text-lg mb-2.5">{step.title}</h3>
-                  <p className="text-brand-muted text-sm leading-relaxed">{step.description}</p>
-                </motion.div>
+                  <p className="text-brand-muted text-sm leading-relaxed max-w-[280px] mx-auto">{step.description}</p>
+                </m.div>
               );
             })}
           </div>

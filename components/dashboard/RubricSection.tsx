@@ -2,7 +2,7 @@
 
 import { CheckCircle, XCircle, Circle, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { RubricCategory, RubricItem } from "@/lib/data/rubric";
+import { RubricCategory, RubricItem, computeCategoryStats } from "@/lib/data/rubric";
 import { RubricItemState } from "@/lib/data/studentProgress";
 
 interface RubricItemRowProps {
@@ -83,14 +83,10 @@ interface RubricSectionProps {
 export default function RubricSection({ category, rubricState }: RubricSectionProps) {
   const [collapsed, setCollapsed] = useState(false);
 
-  const passed = category.items.filter(
-    (i) => rubricState[i.id] === "pass"
-  ).length;
-  const failed = category.items.filter(
-    (i) => rubricState[i.id] === "fail"
-  ).length;
-  const total = category.items.length;
-  const passPercent = Math.round((passed / total) * 100);
+  const { passed, failed, pending, percent } = computeCategoryStats(
+    category.items,
+    rubricState
+  );
 
   return (
     <div className="glass-card border border-white/8 border-l-4 border-l-brand-orange overflow-hidden shadow-md group">
@@ -111,13 +107,13 @@ export default function RubricSection({ category, rubricState }: RubricSectionPr
             {failed > 0 && (
               <span className="text-red-400 font-semibold">{failed} fail</span>
             )}
-            <span className="text-gray-500">{total - passed - failed} pending</span>
+            <span className="text-gray-500">{pending} pending</span>
           </div>
           {/* Mini progress bar */}
           <div className="w-16 h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div
               className="h-full bg-brand-green rounded-full transition-all duration-500"
-              style={{ width: `${passPercent}%` }}
+              style={{ width: `${percent}%` }}
             />
           </div>
           <ChevronDown

@@ -15,6 +15,7 @@
  *   - components/waitlist/ (cancellation alert SMS)
  *   - components/packages/PaymentLinkPreview.tsx (share payment link via SMS)
  */
+import { formatCurrency } from "@/lib/utils";
 
 const ACCOUNT_SID = process.env.TWILIO_ACCOUNT_SID;
 const AUTH_TOKEN = process.env.TWILIO_AUTH_TOKEN;
@@ -33,6 +34,13 @@ export interface SMSResult {
 }
 
 /**
+ * Strips non-digit characters (except +) to ensure E.164 compliance.
+ */
+function sanitizePhoneNumber(phone: string): string {
+  return phone.replace(/[^\d+]/g, "");
+}
+
+/**
  * Sends an SMS message to a recipient phone number.
  * Falls back to console.log when Twilio credentials are not configured.
  *
@@ -41,8 +49,10 @@ export interface SMSResult {
  * @returns SMSResult indicating success and whether it was mocked
  */
 export async function sendSMS(to: string, body: string): Promise<SMSResult> {
+  const cleanTo = sanitizePhoneNumber(to);
+  
   if (IS_MOCK) {
-    console.info(`[Twilio MOCK] SMS to ${to}:`);
+    console.info(`[Twilio MOCK] SMS to ${cleanTo}:`);
     console.info(`  "${body}"`);
     return {
       success: true,
@@ -85,10 +95,7 @@ export async function sendPaymentLinkSMS(
   paymentLink: string,
   amount: number
 ): Promise<SMSResult> {
-  const formattedAmount = (amount / 100).toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-  });
+  const formattedAmount = formatCurrency(amount);
   const body = `Hi! ${studentName} has requested you cover ${formattedAmount} for their driving lessons at Apex Drive Academy. Pay securely here: ${paymentLink}`;
   return sendSMS(to, body);
 }

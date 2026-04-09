@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, CheckCircle, XCircle, ChevronRight, Trophy } from "lucide-react";
 import { Quiz } from "@/lib/data/quizzes";
 
@@ -64,14 +64,14 @@ export default function QuizModal({ quiz, isOpen, onClose, onComplete }: QuizMod
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50"
             onClick={onClose}
           />
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -105,7 +105,7 @@ export default function QuizModal({ quiz, isOpen, onClose, onComplete }: QuizMod
                       <span>{answers.filter(Boolean).length} correct so far</span>
                     </div>
                     <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                      <motion.div
+                      <m.div
                         className="h-full bg-brand-orange rounded-full"
                         animate={{ width: `${((questionIdx) / quiz.questions.length) * 100}%` }}
                         transition={{ duration: 0.4 }}
@@ -157,14 +157,14 @@ export default function QuizModal({ quiz, isOpen, onClose, onComplete }: QuizMod
 
                     {/* Explanation */}
                     {isAnswered && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="mt-4 bg-brand-slate/60 border border-white/10 rounded-xl p-4"
                       >
                         <p className="text-xs font-semibold text-gray-300 mb-1">Explanation:</p>
                         <p className="text-gray-400 text-xs leading-relaxed">{currentQ.explanation}</p>
-                      </motion.div>
+                      </m.div>
                     )}
                   </div>
 
@@ -200,7 +200,7 @@ export default function QuizModal({ quiz, isOpen, onClose, onComplete }: QuizMod
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

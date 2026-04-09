@@ -6,15 +6,15 @@ import { useState, useEffect } from "react";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import MobileMenuOverlay from "./MobileMenuOverlay";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/instructors", label: "Instructors" },
   { href: "/book", label: "Book" },
   { href: "/dashboard", label: "My Progress" },
   { href: "/packages", label: "Packages" },
+  { href: "/instructors", label: "Instructor" },
 ];
 
 export default function Navbar() {
@@ -118,9 +118,9 @@ export default function Navbar() {
 
       <AnimatePresence initial={false}>
         {mobileOpen && (
-          <MobileMenuOverlay 
-            onClose={() => setMobileOpen(false)} 
-            pathname={pathname} 
+          <MobileMenuOverlay
+            onClose={() => setMobileOpen(false)}
+            pathname={pathname}
           />
         )}
       </AnimatePresence>

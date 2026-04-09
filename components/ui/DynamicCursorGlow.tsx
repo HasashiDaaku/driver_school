@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { m, useMotionValue, useSpring } from "framer-motion";
 
 /**
  * Renders a slow-lagging soft Amber orb that follows the user's cursor
@@ -27,7 +27,7 @@ export default function DynamicCursorGlow() {
   }, [mouseX, mouseY]);
 
   return (
-    <motion.div
+    <m.div
       className="fixed top-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none z-[1] filter blur-[100px] opacity-70 will-change-transform"
       style={{
         x: springX,

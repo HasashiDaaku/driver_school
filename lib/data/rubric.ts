@@ -10,6 +10,8 @@
  *   - Instructor checks items off after each lesson
  */
 
+import { deepFreeze } from "@/lib/utils";
+
 export interface RubricItem {
   id: string;
   label: string;
@@ -25,7 +27,7 @@ export interface RubricCategory {
   items: RubricItem[];
 }
 
-export const rubricCategories: RubricCategory[] = [
+export const rubricCategories: RubricCategory[] = deepFreeze([
   {
     id: "cat-observations",
     name: "Observations & Awareness",
@@ -192,7 +194,7 @@ export const rubricCategories: RubricCategory[] = [
       },
     ],
   },
-];
+]);
 
 /** Get a flat list of all rubric items across all categories */
 export function getAllRubricItems(): RubricItem[] {
@@ -202,4 +204,28 @@ export function getAllRubricItems(): RubricItem[] {
 /** Get the total number of rubric items */
 export function getTotalRubricItems(): number {
   return getAllRubricItems().length;
+}
+
+/**
+ * Single-pass stats calculation for a category.
+ * Improves performance over multiple .filter() calls in the UI.
+ */
+export function computeCategoryStats(
+  items: RubricItem[],
+  rubricState: Record<string, any>
+) {
+  let passed = 0;
+  let failed = 0;
+  const total = items.length;
+
+  for (const item of items) {
+    const s = rubricState[item.id] || "pending";
+    if (s === "pass") passed++;
+    else if (s === "fail") failed++;
+  }
+
+  const pending = total - passed - failed;
+  const percent = total > 0 ? Math.round((passed / total) * 100) : 0;
+
+  return { passed, failed, pending, percent };
 }

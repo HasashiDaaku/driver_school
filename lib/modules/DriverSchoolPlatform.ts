@@ -5,6 +5,7 @@ import { StateRubricTrackerModule } from "./progress/StateRubricTrackerModule";
 import { TheorySyncModule } from "./progress/TheorySyncModule";
 import { SplitPaymentModule } from "./financial/SplitPaymentModule";
 import { InstructorVibeProfileModule } from "./directory/InstructorVibeProfileModule";
+import { SystemAssetModule } from "./SystemAssetModule";
 
 /**
  * DriverSchoolPlatform — Root Composite
@@ -53,6 +54,7 @@ export class DriverSchoolPlatform implements SystemModule {
 
     // Root
     this.root = new FeatureSubsystem(this.name);
+    this.root.addModule(new SystemAssetModule()); // Global priming
     this.root.addModule(bookingSystem);
     this.root.addModule(learningSystem);
     this.root.addModule(financialSystem);

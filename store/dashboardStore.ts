@@ -14,6 +14,7 @@
 
 import { create } from "zustand";
 import { Quiz } from "@/lib/data/quizzes";
+import { useInstructorStore } from "./instructorStore";
 import { mockStudentProgress, RubricItemState, StudentProgress } from "@/lib/data/studentProgress";
 import { getTotalRubricItems } from "@/lib/data/rubric";
 import { calcPercentage } from "@/lib/utils";
@@ -70,7 +71,13 @@ export const useDashboardStore = create<DashboardStore>((set) => ({
       };
     }),
 
-  setActiveQuiz: (quiz) => set({ activeQuiz: quiz }),
+  setActiveQuiz: (quiz) => {
+    // Optimization: Ensure conflicting global UI states are cleared
+    if (quiz) {
+      useInstructorStore.getState().setVideoModalOpen(false);
+    }
+    set({ activeQuiz: quiz });
+  },
 
   markQuizComplete: (quizId) =>
     set((current) => ({
@@ -82,3 +89,19 @@ export const useDashboardStore = create<DashboardStore>((set) => ({
       activeQuiz: null,
     })),
 }));
+
+/**
+ * Atomic Action Hook
+ * Returns persistent references to dashboard actions.
+ */
+export const useDashboardActions = () => {
+  const setRubricState = useDashboardStore((s) => s.setRubricState);
+  const setActiveQuiz = useDashboardStore((s) => s.setActiveQuiz);
+  const markQuizComplete = useDashboardStore((s) => s.markQuizComplete);
+
+  return {
+    setRubricState,
+    setActiveQuiz,
+    markQuizComplete,
+  };
+};

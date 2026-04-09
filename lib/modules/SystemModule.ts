@@ -76,22 +76,23 @@ export class FeatureSubsystem implements SystemModule {
 
         if (hasPerf) performance.mark(moduleMarkStart);
 
-        if (isDev) {
-          const start = performance.now();
-          module.activate();
-          const end = performance.now();
-          console.log(`  [Module] ${module.name} activated in ${(end - start).toFixed(3)}ms`);
-        } else {
-          /**
-           * PERFORMANCE OPTIMIZATION: Boot non-critical subsystems asynchronously.
-           * This yields the main thread back to the browser for UI hydration (LCP)
-           * before spinning up background business logic and mock engines.
-           */
-          if (typeof window !== "undefined") {
-            setTimeout(() => module.activate(), 0);
+        // Failure Isolation: Defer non-critical activation to prevent hydration blocking
+        const activationAction = () => {
+          if (isDev) {
+            const start = performance.now();
+            module.activate();
+            const end = performance.now();
+            console.log(`  [Module] ${module.name} activated in ${(end - start).toFixed(3)}ms`);
           } else {
             module.activate();
           }
+        };
+
+        if (typeof window !== "undefined") {
+          // Wrap in a thin macro-task to clear the current call stack
+          setTimeout(activationAction, 0);
+        } else {
+          activationAction();
         }
 
         if (hasPerf) {

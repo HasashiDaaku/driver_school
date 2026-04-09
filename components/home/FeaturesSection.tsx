@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   MapPin, TrendingUp, CreditCard, Users, BookOpen, Bell,
 } from "lucide-react";
@@ -55,9 +55,23 @@ const cardVariants = {
 };
 
 
+import dynamic from "next/dynamic";
+import { useRef } from "react";
+
+const TrailLights = dynamic(() => import("./TrailLights"), { ssr: false });
+
 export default function FeaturesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
   return (
-    <section className="relative pt-2 pb-20 lg:pt-4 lg:pb-24 px-4 sm:px-6 lg:px-8 noise-bg overflow-hidden" style={{ background: "#1C2B5A" }}>
+    <section 
+      ref={sectionRef}
+      className="relative pt-2 pb-20 lg:pt-4 lg:pb-24 px-4 sm:px-6 lg:px-8 noise-bg overflow-visible" 
+      style={{ background: "#1C2B5A" }}
+    >
+      {/* 3D Background Layer — Sticky Parallax */}
+      <TrailLights sectionRef={sectionRef} />
+
       {/* Hairline top */}
       <div className="hairline-amber absolute top-0 left-0 right-0" />
 
@@ -68,7 +82,7 @@ export default function FeaturesSection() {
 
       <div className="container-max px-6 sm:px-10 grid lg:grid-cols-[1.1fr_2fr] gap-12 lg:gap-20 items-start relative z-10">
         {/* Left Column: Sticky Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -90,10 +104,10 @@ export default function FeaturesSection() {
             {/* Ambient sidebar glow */}
             <div className="absolute -top-10 -left-10 w-40 h-40 bg-amber/5 rounded-full filter blur-3xl pointer-events-none" />
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Right Column: Scroll list of feature cards */}
-        <motion.div
+        <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -104,16 +118,24 @@ export default function FeaturesSection() {
             const Icon = feature.icon;
             return (
 
-              <motion.div
+              <m.div
                 key={feature.title}
                 variants={cardVariants}
                 whileHover={{ y: -5, scale: 1.015, transition: { duration: 0.2, ease: "easeOut" } }}
-                className="group p-10 cursor-default transition-all duration-300 rounded-2xl glass-premium hover:border-amber/30 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)]"
+                className="relative group p-10 cursor-default transition-all duration-300 rounded-2xl glass-premium hover:border-amber/30 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)] overflow-hidden"
               >
-                <motion.div
+                {/* Hover amber glow — Centered at actual card corner */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl mix-blend-screen z-0"
+                  style={{
+                    background: "radial-gradient(circle at 0% 0%, rgba(245,166,35,0.15) 0%, transparent 75%)",
+                  }}
+                />
+
+                <m.div
                   animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: index * 0.25 }}
-                  className="relative h-full flex flex-col"
+                  className="relative h-full flex flex-col z-10"
                 >
 
                   {/* Decorative number */}
@@ -134,21 +156,13 @@ export default function FeaturesSection() {
                   <p className="text-brand-muted text-sm leading-relaxed relative z-10 max-w-prose">
                     {feature.description}
                   </p>
-
-                  {/* Hover amber glow */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none rounded-2xl mix-blend-screen z-0"
-                    style={{
-                      background: "radial-gradient(ellipse at top left, rgba(245,166,35,0.18) 0%, transparent 60%)",
-                    }}
-                  />
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
 
 
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
 
 

@@ -37,7 +37,11 @@ export function formatCurrency(cents: number, currency = "USD"): string {
  * Formats a date string to a human-readable date.
  * @param dateString - ISO date string
  */
-export function formatDate(dateString: string): string {
+export function formatDate(dateString: string | null | undefined): string {
+  if (!dateString) return "No date";
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return "Invalid date";
+
   const cacheKey = "default";
   if (!dateFormatterCache.has(cacheKey)) {
     dateFormatterCache.set(
@@ -49,17 +53,23 @@ export function formatDate(dateString: string): string {
       })
     );
   }
-  return dateFormatterCache.get(cacheKey)!.format(new Date(dateString));
+  return dateFormatterCache.get(cacheKey)!.format(date);
 }
 
 /**
  * Formats a time slot string ("09:00") to "9:00 AM" format.
  */
-export function formatTime(timeSlot: string): string {
-  const [hours, minutes] = timeSlot.split(":").map(Number);
-  const ampm = hours >= 12 ? "PM" : "AM";
-  const displayHours = hours % 12 || 12;
-  return `${displayHours}:${String(minutes).padStart(2, "0")} ${ampm}`;
+export function formatTime(timeSlot: string | null | undefined): string {
+  if (!timeSlot || !timeSlot.includes(":")) return "TBD";
+  try {
+    const [hours, minutes] = timeSlot.split(":").map(Number);
+    if (isNaN(hours) || isNaN(minutes)) return "TBD";
+    const ampm = hours >= 12 ? "PM" : "AM";
+    const displayHours = hours % 12 || 12;
+    return `${displayHours}:${String(minutes).padStart(2, "0")} ${ampm}`;
+  } catch (e) {
+    return "TBD";
+  }
 }
 
 /**
@@ -82,9 +92,16 @@ export function getNextWeekdays(startDate: Date, count: number): Date[] {
 /**
  * Calculates percentage as a rounded integer.
  */
-export function calcPercentage(value: number, total: number): number {
-  if (total === 0) return 0;
-  return Math.round((value / total) * 100);
+/**
+ * Calculates percentage as a rounded integer or with decimal precision.
+ * @param value - Numerator
+ * @param total - Denominator
+ * @param precision - Number of decimal places (default: 0)
+ */
+export function calcPercentage(value: number, total: number, precision = 0): number {
+  if (total <= 0) return 0;
+  const factor = Math.pow(10, precision);
+  return Math.round((value / total) * 100 * factor) / factor;
 }
 
 /**
@@ -100,20 +117,59 @@ export function truncate(str: string, maxLength: number): string {
  * In production this would be a real Stripe payment link.
  */
 export function generateMockPaymentLink(packageId: string, amount: number): string {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   const token = Math.random().toString(36).substring(2, 10).toUpperCase();
-  return `${process.env.NEXT_PUBLIC_APP_URL}/pay/${packageId}?token=${token}&amount=${amount}`;
+  return `${baseUrl}/pay/${packageId}?token=${token}&amount=${amount}`;
 }
 
 /**
  * Derives "X min ago" / "in X min" relative time string.
  */
-export function relativeTime(dateString: string): string {
-  const diff = Date.now() - new Date(dateString).getTime();
-  const minutes = Math.abs(Math.round(diff / 60000));
-  const hours = Math.abs(Math.round(diff / 3600000));
-  const days = Math.abs(Math.round(diff / 86400000));
+export function relativeTime(dateString: string | null | undefined): string {
+  if (!dateString) return "Recently";
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return "Recently";
 
-  if (minutes < 60) return `${minutes} min ago`;
-  if (hours < 24) return `${hours}h ago`;
-  return `${days}d ago`;
+  const diff = Date.now() - date.getTime();
+  const absDiff = Math.abs(diff);
+  const minutes = Math.round(absDiff / 60000);
+  const hours = Math.round(absDiff / 3600000);
+  const days = Math.round(absDiff / 86400000);
+
+  const isFuture = diff < 0;
+
+  if (minutes < 1) return isFuture ? "any moment" : "just now";
+  
+  if (minutes < 60) {
+    return isFuture ? `in ${minutes} min` : `${minutes} min ago`;
+  }
+  if (hours < 24) {
+    return isFuture ? `in ${hours}h` : `${hours}h ago`;
+  }
+  return isFuture ? `in ${days}d` : `${days}d ago`;
+}
+
+/**
+ * Recursively freezes an object to ensure absolute immutability.
+ * Useful for protecting core seed data from accidental mutation.
+ */
+export function deepFreeze<T>(obj: T): T {
+  if (obj === null || typeof obj !== "object") {
+    return obj;
+  }
+
+  Object.freeze(obj);
+
+  Object.getOwnPropertyNames(obj).forEach((prop) => {
+    const value = (obj as any)[prop];
+    if (
+      value !== null &&
+      (typeof value === "object" || typeof value === "function") &&
+      !Object.isFrozen(value)
+    ) {
+      deepFreeze(value);
+    }
+  });
+
+  return obj;
 }
